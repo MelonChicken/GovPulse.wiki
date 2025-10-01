@@ -67,9 +67,35 @@ README.md
 3. 로컬 실행/테스트/CSV 산출 확인
 4. [[Release-Notes]]에 변경 요약 추가 (선택)
 
-## 라이선스
 
-* MIT License에 기반한 공적 목표 추구를 위한 내용 추가가 이루어진 커스텀 라이선스
+## 📄 라이선스 및 이용 정책
+
+### 소스코드 라이선스 (MIT)
+본 저장소의 **소스코드**는 [MIT License](LICENSE)로 배포됩니다.
+상업적 사용을 포함한 광범위한 사용이 허용됩니다.
+
+### 호스티드 서비스 약관
+배포된 서비스 (https://govpulse.onrender.com) 이용 시 다음 문서가 적용됩니다:
+- **[legal/NOTICE](legal/NOTICE)** - 법적 고지
+- **[legal/SERVICE_TERMS.md](legal/SERVICE_TERMS.md)** - 서비스 이용약관
+- **[legal/AUP.md](legal/AUP.md)** - 허용/금지 사용 정책 (Acceptable Use Policy)
+
+이 약관은 **호스티드 서비스 이용에만 적용**되며, 오픈소스 라이선스(MIT)는 변경하지 않습니다.
+
+### 운영 원칙
+본 서비스는 공공 웹페이지(.go.kr)의 공개 엔드포인트에 대해 HEAD/경량 GET 요청으로 현재 응답 상태를 표시합니다.
+
+**준수 사항**:
+- 인증이 필요한 페이지·비공개 영역은 점검하지 않음
+- 페이지 본문/개인정보를 저장하지 않음
+- robots.txt 완전 준수
+- 기관/운영자의 모니터링 제외 요청 즉시 반영
+
+**문의 및 제외 요청**:
+- Email: m.l02n23@gmail.com
+- Issue: https://github.com/MelonChicken/GovPulse/issues
+
+자세한 내용은 [`legal/`](legal/) 디렉토리의 문서를 참조하세요.
 
 ## 링크
 
