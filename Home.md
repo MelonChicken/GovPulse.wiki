@@ -1,39 +1,77 @@
-# GovPulse Wiki
+# GovPulse
 
-GovPulse 프로젝트에 오신 것을 환영합니다!
-
-## 소개
-GovPulse는 정부 데이터 및 공공 정보를 효율적으로 제공하는 프로젝트입니다.
-
-## 설치 및 실행
-1. 저장소를 클론합니다.
-   ```bash
-   git clone https://github.com/MelonChicken/GovPulse.git
-   ```
-2. 필요한 패키지를 설치합니다.
-   ```bash
-   # 예시 (실제 언어/프레임워크에 따라 다름)
-   npm install
-   ```
-3. 프로젝트를 실행합니다.
-   ```bash
-   # 예시
-   npm start
-   ```
+정부 웹사이트 가용성과 품질을 모니터링하는 FastAPI 기반 프로젝트입니다.  
+👉 [[Release-Notes]] (버전 기록)
 
 ## 주요 기능
-- 정부 데이터 수집 및 가공
-- 공공 정보 검색 및 필터링
-- 사용자 친화적 인터페이스 제공
+- 정부/공공 사이트 헬스 모니터링 (HTTP 상태, 콘텐츠 키워드, 페이지 품질)
+- 키워드 기반 Healthy/Degraded/Unhealthy 분류
+- 로컬 테스트 & 결과 CSV 산출
+- 이슈/PR 템플릿으로 표준화된 협업 워크플로
 
-## 기여 방법
-1. Issue 또는 Pull Request를 생성해 주세요.
-2. 코드 스타일 및 컨벤션을 준수해 주세요.
-3. 상세한 설명과 함께 변경사항을 제출해 주세요.
-4. 본인만의 레포지토리를 생성해서 독자적인 개발을 하는 것도 허용하나, 반드시 본 프로젝트의 주의사항을 준수하셔야합니다.
+## 빠른 시작
+```bash
+# 1) 클론
+git clone https://github.com/MelonChicken/GovPulse.git
+cd GovPulse
+
+# 2) 의존성 설치 (Python 3.11+ 권장)
+pip install -r requirements.txt
+
+# 3) 서버 실행 (로컬)
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+# 4) 오프라인 헬스체크 실행 (CSV 산출)
+python healthcheck.py
+
+# 5) 테스트
+pytest
+````
+
+## 디렉터리 구조 (요약)
+
+```
+.github/                 # 이슈/PR 템플릿
+local_test/
+  ├─ README.md
+  ├─ samples/            # 샘플 입력
+  └─ csv/                # 결과물 (git 미추적, .gitkeep 포함)
+res/
+  ├─ urls.txt            # 모니터링 타깃 목록(카테고리별)
+  └─ keywords.json       # 키워드/임계치 설정
+tests/
+main.py                  # FastAPI 엔트리
+healthcheck.py           # 오프라인 헬스체크 스크립트
+requirements.txt
+README.md
+```
+
+## 헬스 판정 로직 (개요)
+
+* **Healthy (🟢)**: 200 응답 + 부정 키워드 없음 + (복구/정상 키워드 감지 시 가점)
+* **Degraded (🟡)**: 200 응답 + 공지/예정 등 중립 키워드 감지
+* **Unhealthy (🔴)**: 200 이외 상태 or 장애/오류 키워드 or 중대한 페이지 품질 이슈
+* 도메인 특성에 따른 **텍스트 길이 임계치 오버라이드** 지원 (예: 간결한 랜딩 페이지)
+
+키워드/임계치 등은 `res/keywords.json`에서 관리합니다.
+
+## 산출물 & 파일 정책
+
+* `local_test/csv/` 하위 결과물은 **git 미추적**
+* 템플릿/문서는 커밋하여 워크플로를 표준화
+
+## 기여 가이드
+
+1. 이슈 생성 → 템플릿에 맞춰 정보 기입
+2. 브랜치 생성 후 작업 → PR 템플릿으로 제출
+3. 로컬 실행/테스트/CSV 산출 확인
+4. [[Release-Notes]]에 변경 요약 추가 (선택)
 
 ## 라이선스
-- 본 프로젝트는 오픈소스 라이선스를 따릅니다.
 
-## 문의
-추가 문의는 [Issues](https://github.com/MelonChicken/GovPulse/issues) 또는 저장소 내 연락처를 이용해 주세요.
+* MIT License에 기반한 공적 목표 추구를 위한 내용 추가가 이루어진 커스텀 라이선스
+
+## 링크
+
+* Repo: [https://github.com/MelonChicken/GovPulse](https://github.com/MelonChicken/GovPulse)
+* Issues: [https://github.com/MelonChicken/GovPulse/issues](https://github.com/MelonChicken/GovPulse/issues)
